@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenguajes de Programación</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ff6b6b, #ff8e8e, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(255, 107, 107, 0.8), 0 0 30px rgba(255, 107, 107, 0.6);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #a5b1c2;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 35px;
+            margin-bottom: 40px;
+            justify-items: center;
+        }
+
+        .star-btn {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: none;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+            box-shadow: 0 0 25px rgba(255, 107, 107, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .star-btn:hover {
+            transform: scale(1.15) rotate(8deg);
+            box-shadow: 0 0 35px rgba(255, 107, 107, 0.9);
+            background: linear-gradient(135deg, #ff8e8e, #ff6b6b);
+        }
+
+        .star-btn:active {
+            transform: scale(0.95);
+        }
+
+        .language-icon {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        .star-name {
+            font-size: 1rem;
+            margin-top: 5px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+            font-weight: 700;
+        }
+
+        .lightning {
+            position: absolute;
+            width: 4px;
+            height: 180px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), transparent);
+            opacity: 0;
+            z-index: 1;
+            filter: blur(1.5px);
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 2;
+            filter: blur(1px);
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 850px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            position: relative;
+            border: 3px solid #ff6b6b;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #ff6b6b;
+            background: none;
+            border: none;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+            z-index: 101;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 107, 107, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: #ff6b6b;
+            text-align: center;
+            border-bottom: 3px solid #ff6b6b;
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .modal-title i {
+            font-size: 2.2rem;
+        }
+
+        .modal-info {
+            line-height: 1.7;
+        }
+
+        .info-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #ff6b6b;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .info-content {
+            margin-left: 10px;
+        }
+
+        .modal-code {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            overflow-x: auto;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #a5b1c2;
+            font-size: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+        }
+
+        .language-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            min-width: 120px;
+        }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .languages-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 25px;
+            }
+            
+            .star-btn {
+                width: 120px;
+                height: 120px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .modal-content {
+                padding: 25px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Colores personalizados para cada lenguaje */
+        .swift { background: linear-gradient(135deg, #ff6b6b, #ff8e8e); }
+        .ruby { background: linear-gradient(135deg, #cc342d, #ff6b6b); }
+        .python { background: linear-gradient(135deg, #3776ab, #4b8bbe); }
+        .java { background: linear-gradient(135deg, #ed8b00, #f8981d); }
+        .javascript { background: linear-gradient(135deg, #f7df1e, #f0db4f); }
+        .php { background: linear-gradient(135deg, #777bb4, #8993be); }
+        .html { background: linear-gradient(135deg, #e34f26, #f06529); }
+        .css { background: linear-gradient(135deg, #1572b6, #3399ff); }
+        .c { background: linear-gradient(135deg, #00599c, #004482); }
+        .cpp { background: linear-gradient(135deg, #00599c, #004482); }
+        .csharp { background: linear-gradient(135deg, #239120, #2ba22b); }
+    </style>
+</head>
+<body>
+    <div class="stars-container" id="starsContainer"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Lenguajes de Programación</h1>
+            <p class="subtitle">Explora los lenguajes más populares del desarrollo de software. Haz clic en cada estrella para descubrir sus características, usos y ejemplos de código.</p>
+        </header>
+        
+        <div class="languages-grid" id="languagesGrid">
+            <!-- Los botones estrella se generarán con JavaScript -->
+        </div>
+        
+        <footer>
+            <p>Desarrollado para explorar el fascinante mundo de la programación | Efectos visuales con HTML, CSS y JavaScript</p>
+        </footer>
+    </div>
+    
+    <div class="modal" id="languageModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">&times;</button>
+            <h2 class="modal-title" id="modalTitle"><i id="modalIcon"></i><span id="modalName">Lenguaje</span></h2>
+            <div class="modal-info" id="modalInfo">
+                <!-- Información del lenguaje -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos completos de los lenguajes de programación
+        const languages = [
+            {
+                name: "Swift",
+                icon: "fa-brands fa-swift",
+                type: "Alto nivel, compilado",
+                description: "Lenguaje desarrollado por Apple en 2014 para crear aplicaciones en iOS, macOS, watchOS y tvOS. Es seguro, rápido y expresivo, con una sintaxis moderna y concisa.",
+                usage: "Desarrollo de aplicaciones móviles y de escritorio para el ecosistema Apple.",
+                area: "Móvil, Escritorio",
+                year: 2014,
+                creator: "Apple Inc.",
+                features: ["Seguridad de tipos", "Opcionales para manejar nulos", "Memory safety", "Protocolos", "Programación funcional"],
+                popularity: "Alta en desarrollo Apple",
+                performance: "Excelente",
+                example: "// Hola Mundo en Swift\nprint(\"¡Hola, Mundo!\")\n\n// Definición de una función\nfunc saludar(nombre: String) {\n    print(\"Hola, \\(nombre)\")\n}",
+                learningCurve: "Moderada"
+            },
+            {
+                name: "Ruby",
+                icon: "fa-regular fa-gem",
+                type: "Alto nivel, interpretado",
+                description: "Lenguaje dinámico y de código abierto creado por Yukihiro Matsumoto en 1995. Centrado en la simplicidad y productividad. Su filosofía prioriza la felicidad del desarrollador.",
+                usage: "Desarrollo web (especialmente con Ruby on Rails), scripting y automatización.",
+                area: "Web",
+                year: 1995,
+                creator: "Yukihiro Matsumoto",
+                features: ["Todo es un objeto", "Sintaxis elegante", "Metaprogramación", "Bloques y procs", "Marcos web poderosos"],
+                popularity: "Media, fuerte en startups",
+                performance: "Moderada",
+                example: "# Hola Mundo en Ruby\nputs \"¡Hola, Mundo!\"\n\n# Método simple\ndef suma(a, b)\n  a + b\nend",
+                learningCurve: "Baja"
+            },
+            {
+                name: "Python",
+                icon: "fa-brands fa-python",
+                type: "Alto nivel, interpretado",
+                description: "Lenguaje de programación interpretado creado por Guido van Rossum en 1991. Su filosofía hace hincapié en la legibilidad de su código. Es versátil, poderoso y tiene una comunidad enorme.",
+                usage: "Desarrollo web, ciencia de datos, inteligencia artificial, scripting, automatización.",
+                area: "Web, Data Science, IA, Scripting",
+                year: 1991,
+                creator: "Guido van Rossum",
+                features: ["Sintaxis clara", "Tipado dinámico", "Amplia biblioteca estándar", "Multiparadigma", "Enfoque en legibilidad"],
+                popularity: "Muy alta",
+                performance: "Moderada",
+                example: "# Hola Mundo en Python\nprint(\"¡Hola, Mundo!\")\n\n# Función con anotaciones de tipo\ndef factorial(n: int) -> int:\n    if n == 0:\n        return 1\n    return n * factorial(n-1)",
+                learningCurve: "Muy baja"
+            },
+            {
+                name: "Java",
+                icon: "fa-brands fa-java",
+                type: "Alto nivel, compilado a bytecode",
+                description: "Lenguaje de programación de propósito general creado por James Gosling en Sun Microsystems en 1995. Es concurrente, basado en clases y orientado a objetos. Su lema es 'Write Once, Run Anywhere'.",
+                usage: "Aplicaciones empresariales, Android, sistemas grandes, aplicaciones web.",
+                area: "Empresarial, Móvil, Web, Big Data",
+                year: 1995,
+                creator: "James Gosling (Sun Microsystems)",
+                features: ["Orientación a objetos pura", "Recolección de basura", "Portabilidad", "Gran ecosistema", "Fuertemente tipado"],
+                popularity: "Muy alta en enterprise",
+                performance: "Alta",
+                example: "// Hola Mundo en Java\npublic class HolaMundo {\n    public static void main(String[] args) {\n        System.out.println(\"¡Hola, Mundo!\");\n    }\n}",
+                learningCurve: "Moderada a alta"
+            },
+            {
+                name: "JavaScript",
+                icon: "fa-brands fa-js",
+                type: "Alto nivel, interpretado",
+                description: "Lenguaje de programación ligero creado por Brendan Eich en 1995. Interpretado, orientado a objetos con funciones de primera clase. Es el lenguaje de la web y ahora también se usa en servidores con Node.js.",
+                usage: "Desarrollo web frontend y backend (Node.js), aplicaciones móviles, juegos.",
+                area: "Web, Móvil, Juegos, Servidores",
+                year: 1995,
+                creator: "Brendan Eich (Netscape)",
+                features: ["Asíncrono", "Tipado débil", "Funciones de primera clase", "Basado en prototipos", "Ecosistema enorme"],
+                popularity: "Ubicua en web",
+                performance: "Buena en navegadores",
+                example: "// Hola Mundo en JavaScript\nconsole.log(\"¡Hola, Mundo!\");\n\n// Función flecha\nconst suma = (a, b) => a + b;",
+                learningCurve: "Moderada"
+            },
+            {
+                name: "PHP",
+                icon: "fa-brands fa-php",
+                type: "Alto nivel, interpretado",
+                description: "Lenguaje de scripting de propósito general creado por Rasmus Lerdorf en 1994. Especialmente adecuado para desarrollo web y puede ser incrustado en HTML.",
+                usage: "Desarrollo web del lado del servidor, sistemas de gestión de contenidos como WordPress.",
+                area: "Web",
+                year: 1994,
+                creator: "Rasmus Lerdorf",
+                features: ["Fácil integración con HTML", "Amplia adopción web", "Muchos CMS", "Tipado dinámico", "Comunidad grande"],
+                popularity: "Alta en web tradicional",
+                performance: "Buena para web",
+                example: "<?php\n// Hola Mundo en PHP\necho \"¡Hola, Mundo!\";\n\n// Función simple\nfunction saludar($nombre) {\n    return \"Hola, \" . $nombre;\n}\n?>",
+                learningCurve: "Baja"
+            },
+            {
+                name: "HTML",
+                icon: "fa-brands fa-html5",
+                type: "Lenguaje de marcado",
+                description: "Lenguaje de marcado estándar creado por Tim Berners-Lee en 1991 para documentos diseñados para ser mostrados en un navegador web. Define la estructura y el contenido de una página web.",
+                usage: "Estructura y contenido de páginas web.",
+                area: "Web",
+                year: 1991,
+                creator: "Tim Berners-Lee",
+                features: ["Estructura semántica", "Fácil de aprender", "Estándar web", "Accesibilidad", "SEO friendly"],
+                popularity: "Universal en web",
+                performance: "N/A (lenguaje de marcado)",
+                example: "<!DOCTYPE html>\n<html>\n<head>\n    <title>Mi Página</title>\n</head>\n<body>\n    <h1>¡Hola, Mundo!</h1>\n    <p>Bienvenido a mi página web</p>\n</body>\n</html>",
+                learningCurve: "Muy baja"
+            },
+            {
+                name: "CSS",
+                icon: "fa-brands fa-css3-alt",
+                type: "Lenguaje de hojas de estilo",
+                description: "Lenguaje de hojas de estilo creado por Håkon Wium Lie en 1994. Utilizado para describir la presentación de documentos HTML. Controla el diseño, colores, fuentes y responsive design.",
+                usage: "Estilo y diseño de páginas web, responsividad, animaciones.",
+                area: "Web",
+                year: 1994,
+                creator: "Håkon Wium Lie",
+                features: ["Separación de contenido/presentación", "Diseño responsive", "Animaciones", "Variables CSS", "Grid y Flexbox"],
+                popularity: "Universal en web",
+                performance: "N/A (lenguaje de estilo)",
+                example: "/* Estilos básicos en CSS */\nbody {\n    font-family: Arial, sans-serif;\n    margin: 0;\n    padding: 20px;\n    background-color: #f0f0f0;\n}\n\nh1 {\n    color: #333;\n    text-align: center;\n}",
+                learningCurve: "Baja a moderada"
+            },
+            {
+                name: "C",
+                icon: "fa-solid fa-c",
+                type: "Medio nivel, compilado",
+                description: "Lenguaje de programación de propósito general creado por Dennis Ritchie en 1972. Ofrece acceso a bajo nivel a la memoria. Es eficiente, poderoso y ha influido en muchos lenguajes posteriores.",
+                usage: "Sistemas operativos, embedded systems, aplicaciones de alto rendimiento.",
+                area: "Sistemas, Embebidos, Drivers",
+                year: 1972,
+                creator: "Dennis Ritchie (Bell Labs)",
+                features: ["Acceso a memoria de bajo nivel", "Eficiencia", "Portabilidad", "Minimalista", "Lenguaje de sistemas"],
+                popularity: "Alta en sistemas",
+                performance: "Excelente",
+                example: "// Hola Mundo en C\n#include <stdio.h>\n\nint main() {\n    printf(\"¡Hola, Mundo!\\n\");\n    return 0;\n}",
+                learningCurve: "Moderada a alta"
+            },
+            {
+                name: "C++",
+                icon: "fa-solid fa-c",
+                type: "Medio nivel, compilado",
+                description: "Lenguaje de programación creado por Bjarne Stroustrup en 1985 como extensión de C con características de programación orientada a objetos. Es de alto rendimiento y se usa donde se necesita eficiencia.",
+                usage: "Videojuegos, aplicaciones de alto rendimiento, sistemas embebidos, software de sistema.",
+                area: "Juegos, Sistemas, Aplicaciones de rendimiento",
+                year: 1985,
+                creator: "Bjarne Stroustrup (Bell Labs)",
+                features: ["OOP", "Plantillas", "RAII", "Control de memoria manual", "Alto rendimiento"],
+                popularity: "Alta en juegos y sistemas",
+                performance: "Excelente",
+                example: "// Hola Mundo en C++\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << \"¡Hola, Mundo!\" << endl;\n    return 0;\n}",
+                learningCurve: "Alta"
+            },
+            {
+                name: "C#",
+                icon: "fa-solid fa-c",
+                type: "Alto nivel, compilado",
+                description: "Lenguaje de programación multiparadigma desarrollado por Microsoft en 2000. Es moderno, orientado a objetos y de propósito general. Parte del ecosistema .NET.",
+                usage: "Desarrollo de aplicaciones Windows, videojuegos (Unity), aplicaciones empresariales.",
+                area: "Escritorio, Juegos, Enterprise",
+                year: 2000,
+                creator: "Microsoft",
+                features: ["Orientación a objetos", "LINQ", "Propiedades", "Eventos", "Integración con .NET"],
+                popularity: "Alta en Windows y juegos",
+                performance: "Muy buena",
+                example: "// Hola Mundo en C#\nusing System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"¡Hola, Mundo!\");\n    }\n}",
+                learningCurve: "Moderada"
+            }
+        ];
+
+        // Elementos del DOM
+        const languagesGrid = document.getElementById('languagesGrid');
+        const starsContainer = document.getElementById('starsContainer');
+        const languageModal = document.getElementById('languageModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalName = document.getElementById('modalName');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalInfo = document.getElementById('modalInfo');
+        const closeModal = document.getElementById('closeModal');
+
+        // Inicializar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            crearBotonesEstrella();
+            crearParticulasFondo();
+            iniciarRayos();
+            iniciarDestellos();
+        });
+
+        // Crear los botones estrella
+        function crearBotonesEstrella() {
+            languages.forEach((lang) => {
+                const starBtn = document.createElement('button');
+                starBtn.className = `star-btn ${lang.name.toLowerCase()}`;
+                starBtn.innerHTML = `
+                    <i class="${lang.icon} language-icon"></i>
+                    <div class="star-name">${lang.name}</div>
+                `;
+                
+                // Añadir evento de clic para mostrar detalles
+                starBtn.addEventListener('click', () => {
+                    mostrarDetallesLenguaje(lang);
+                    crearExplosionEstrellas(starBtn);
+                });
+                
+                // Añadir efecto de destello al pasar el mouse
+                starBtn.addEventListener('mouseenter', (e) => {
+                    crearDestellos(e.clientX, e.clientY);
+                });
+                
+                languagesGrid.appendChild(starBtn);
+            });
+        }
+
+        // Función para mostrar detalles del lenguaje en el modal
+        function mostrarDetallesLenguaje(lang) {
+            modalName.textContent = lang.name;
+            modalIcon.className = lang.icon;
+            
+            modalInfo.innerHTML = `
+                <div class="info-section">
+                    <span class="info-label">Tipo de lenguaje:</span>
+                    <div class="info-content">${lang.type}</div>
+                </div>
+                
+                <div class="info-section">
+                    <span class="info-label">Descripción:</span>
+                    <div class="info-content">${lang.description}</div>
+                </div>
+                
+                <div class="info-section">
+                    <span class="info-label">Uso principal:</span>
+                    <div class="info-content">${lang.usage}</div>
+                </div>
+                
+                <div class="info-section">
+                    <span class="info-label">Características principales:</span>
+                    <div class="features-grid">
+                        ${lang.features.map(feature => `
+                            <div class="feature-item">${feature}</div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="language-stats">
+                    <div class="stat">
+                        <div class="stat-value">${lang.year}</div>
+                        <div class="stat-label">Año de creación</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">${lang.creator}</div>
+                        <div class="stat-label">Creador</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">${lang.popularity}</div>
+                        <div class="stat-label">Popularidad</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">${lang.performance}</div>
+                        <div class="stat-label">Rendimiento</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">${lang.learningCurve}</div>
+                        <div class="stat-label">Curva de aprendizaje</div>
+                    </div>
+                </div>
+                
+                <div class="modal-code">
+                    <span class="info-label">Ejemplo de código:</span><br>
+                    <code>${lang.example}</code>
+                </div>
+            `;
+            languageModal.style.display = 'flex';
+        }
+
+        // Cerrar modal
+        closeModal.addEventListener('click', () => {
+            languageModal.style.display = 'none';
+        });
+
+        // Cerrar modal al hacer clic fuera del contenido
+        window.addEventListener('click', (e) => {
+            if (e.target === languageModal) {
+                languageModal.style.display = 'none';
+            }
+        });
+
+        // Crear destellos al pasar el mouse sobre las estrellas
+        function crearDestellos(x, y) {
+            const cantidadDestellos = 12;
+            
+            for (let i = 0; i < cantidadDestellos; i++) {
+                const destello = document.createElement('div');
+                destello.className = 'sparkle';
+                
+                // Posición aleatoria alrededor del cursor
+                const angulo = (i / cantidadDestellos) * Math.PI * 2;
+                const distancia = 40 + Math.random() * 60;
+                const offsetX = Math.cos(angulo) * distancia;
+                const offsetY = Math.sin(angulo) * distancia;
+                
+                destello.style.left = `${x + offsetX}px`;
+                destello.style.top = `${y + offsetY}px`;
+                destello.style.opacity = '1';
+                
+                // Tamaño aleatorio
+                const tamaño = Math.random() * 8 + 4;
+                destello.style.width = `${tamaño}px`;
+                destello.style.height = `${tamaño}px`;
+                
+                // Color blanco con variación azul/rosa
+                const tono = 200 + Math.random() * 160;
+                destello.style.backgroundColor = `hsl(${tono}, 100%, 70%)`;
+                
+                starsContainer.appendChild(destello);
+                
+                // Animación de desvanecimiento
+                setTimeout(() => {
+                    destello.style.opacity = '0';
+                    destello.style.transition = 'opacity 0.5s ease';
+                    
+                    // Eliminar del DOM después de la animación
+                    setTimeout(() => {
+                        if (destello.parentNode) {
+                            destello.parentNode.removeChild(destello);
+                        }
+                    }, 500);
+                }, 300);
+            }
+        }
+
+        // Crear explosión de estrellas al hacer clic
+        function crearExplosionEstrellas(elemento) {
+            const rect = elemento.getBoundingClientRect();
+            const centroX = rect.left + rect.width / 2;
+            const centroY = rect.top + rect.height / 2;
+            
+            const cantidadEstrellas = 20;
+            
+            for (let i = 0; i < cantidadEstrellas; i++) {
+                const estrella = document.createElement('div');
+                estrella.className = 'star';
+                
+                // Tamaño aleatorio
+                const tamaño = Math.random() * 25 + 15;
+                estrella.style.width = `${tamaño}px`;
+                estrella.style.height = `${tamaño}px`;
+                
+                // Color del botón
+                const color = window.getComputedStyle(elemento).backgroundImage;
+                estrella.style.background = color;
+                
+                estrella.style.left = `${centroX}px`;
+                estrella.style.top = `${centroY}px`;
+                estrella.style.opacity = '1';
+                estrella.style.position = 'fixed';
+                estrella.style.zIndex = '5';
+                estrella.style.clipPath = 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)';
+                
+                document.body.appendChild(estrella);
+                
+                // Animación de explosión
+                const angulo = (i / cantidadEstrellas) * Math.PI * 2;
+                const distancia = 80 + Math.random() * 120;
+                const targetX = centroX + Math.cos(angulo) * distancia;
+                const targetY = centroY + Math.sin(angulo) * distancia;
+                
+                estrella.animate([
+                    { transform: 'scale(0) rotate(0deg)', opacity: 1 },
+                    { transform: `scale(1) rotate(360deg) translate(${targetX - centroX}px, ${targetY - centroY}px)`, opacity: 0 }
+                ], {
+                    duration: 1000,
+                    easing: 'cubic-bezier(0.2, 0, 0.8, 1)'
+                });
+                
+                // Eliminar después de la animación
+                setTimeout(() => {
+                    if (estrella.parentNode) {
+                        estrella.parentNode.removeChild(estrella);
+                    }
+                }, 1000);
+            }
+        }
+
+        // Crear rayos en el fondo
+        function crearRayo() {
+            const rayo = document.createElement('div');
+            rayo.className = 'lightning';
+            
+            // Posición aleatoria
+            rayo.style.left = `${Math.random() * 100}vw`;
+            rayo.style.opacity = '0.9';
+            
+            document.body.appendChild(rayo);
+            
+            // Animación
+            setTimeout(() => {
+                rayo.style.opacity = '0';
+                rayo.style.transition = 'opacity 0.8s ease';
+                
+                // Eliminar del DOM después de la animación
+                setTimeout(() => {
+                    if (rayo.parentNode) {
+                        rayo.parentNode.removeChild(rayo);
+                    }
+                }, 800);
+            }, 200);
+        }
+
+        // Crear rayos periódicamente
+        function iniciarRayos() {
+            setInterval(crearRayo, 700);
+        }
+
+        // Crear destellos aleatorios en el fondo
+        function iniciarDestellos() {
+            setInterval(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                crearDestelloAleatorio(x, y);
+            }, 400);
+        }
+
+        function crearDestelloAleatorio(x, y) {
+            const destello = document.createElement('div');
+            destello.className = 'sparkle';
+            
+            destello.style.left = `${x}px`;
+            destello.style.top = `${y}px`;
+            destello.style.opacity = '0.8';
+            
+            // Tamaño pequeño
+            const tamaño = Math.random() * 6 + 3;
+            destello.style.width = `${tamaño}px`;
+            destello.style.height = `${tamaño}px`;
+            
+            // Color azul claro
+            destello.style.backgroundColor = `hsl(200, 100%, 70%)`;
+            
+            starsContainer.appendChild(destello);
+            
+            // Animación de desvanecimiento
+            setTimeout(() => {
+                destello.style.opacity = '0';
+                destello.style.transition = 'opacity 1s ease';
+                
+                // Eliminar del DOM después de la animación
+                setTimeout(() => {
+                    if (destello.parentNode) {
+                        destello.parentNode.removeChild(destello);
+                    }
+                }, 1000);
+            }, 300);
+        }
+
+        // Efecto de partículas en el fondo
+        function crearParticulasFondo() {
+            const cantidadParticulas = 25;
+            
+            for (let i = 0; i < cantidadParticulas; i++) {
+                const particula = document.createElement('div');
+                particula.className = 'sparkle';
+                
+                // Posición aleatoria
+                particula.style.left = `${Math.random() * 100}vw`;
+                particula.style.top = `${Math.random() * 100}vh`;
+                
+                // Tamaño muy pequeño
+                const tamaño = Math.random() * 3 + 1;
+                particula.style.width = `${tamaño}px`;
+                particula.style.height = `${tamaño}px`;
+                
+                // Opacidad baja
+                particula.style.opacity = `${Math.random() * 0.4 + 0.1}`;
+                
+                // Color azul/rosa suave
+                const tono = 200 + Math.random() * 160;
+                particula.style.backgroundColor = `hsl(${tono}, 100%, 70%)`;
+                
+                starsContainer.appendChild(particula);
+                
+                // Animación lenta de movimiento
+                animarParticula(particula);
+            }
+        }
+
+        // Animación de partículas de fondo
+        function animarParticula(particula) {
+            let x = parseFloat(particula.style.left);
+            let y = parseFloat(particula.style.top);
+            
+            const velocidadX = (Math.random() - 0.5) * 0.4;
+            const velocidadY = (Math.random() - 0.5) * 0.4;
+            
+            const moverParticula = () => {
+                x += velocidadX;
+                y += velocidadY;
+                
+                // Rebotar en los bordes
+                if (x < 0 || x > 100) velocidadX *= -1;
+                if (y < 0 || y > 100) velocidadY *= -1;
+                
+                particula.style.left = `${x}vw`;
+                particula.style.top = `${y}vh`;
+                
+                requestAnimationFrame(moverParticula);
+            };
+            
+            moverParticula();
+        }
+    </script>
+</body>
+</html>
